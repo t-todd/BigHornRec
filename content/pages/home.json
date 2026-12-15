@@ -7,6 +7,18 @@
   "heroAlt": "Architectural rendering of the proposed Big Horn Recreation Center beside the sports field",
   "sections": [
     {
+      "title": "Serve on the Board of Directors",
+      "anchor": "board-application",
+      "appearance": "standard",
+      "body": "Help shape the future of our community! We are seeking dedicated individuals who want to play a meaningful role in the long-term success of the Big Horn Recreation & Early Learning Center.\n\nIf you’re interested in serving on the Board of Directors, please complete our application to share your interest.",
+      "image": "",
+      "imageAlt": "",
+      "imageSide": "right",
+      "buttonLabel": "Apply to Serve on the Board",
+      "buttonUrl": "https://docs.google.com/forms/d/1qUpwdO-qiFCY__tZ_TvjygSNsyZhlwIHARduaYNUNMA/viewform",
+      "layout": "standard"
+    },
+    {
       "title": "",
       "anchor": "",
       "appearance": "standard",
