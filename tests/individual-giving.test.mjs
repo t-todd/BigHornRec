@@ -11,5 +11,8 @@ test('individual giving offers verified card checkout alongside Venmo and checks
   assert.equal(card.text(), 'Donate by card or PayPal');
   assert.ok(panel.find('a[href="https://account.venmo.com/u/bighornbaseballclub"]').length);
   assert.match(panel.text(), /2 Cardiff Ct\./);
+  assert.equal(panel.find('.check address strong').text(), 'Big Horn Baseball Club');
+  assert.equal(panel.find('.check').text().match(/Big Horn Baseball Club/g)?.length, 1);
+  assert.equal(panel.find('figure img.venmo-qr + figcaption a').text(), '@BigHornbaseballclub');
   assert.equal($('#giving-opportunities').length, 1);
 });

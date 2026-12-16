@@ -8,26 +8,18 @@ import { pages } from '../lib/content';
   <div slot="donation-options" class="giving-methods">
     <section class="check" aria-labelledby="gift-check">
       <h3 id="gift-check">Mail a check</h3>
-      <div class="check-details">
-        <div>
-          <p>Please make checks payable to:</p>
-          <p><strong>Big Horn Baseball Club</strong></p>
-        </div>
-        <div>
-          <p>Please mail checks to:</p>
-          <address><strong>Big Horn Baseball Club</strong><br />2 Cardiff Ct.<br />Sheridan, WY 82801</address>
-        </div>
-      </div>
+      <p>Make your check payable to the club and mail it to:</p>
+      <address><strong>Big Horn Baseball Club</strong><br />2 Cardiff Ct.<br />Sheridan, WY 82801</address>
     </section>
     <div class="online-giving">
       <section class="payment-option" aria-labelledby="gift-venmo">
         <h3 id="gift-venmo">Venmo</h3>
-        <p>You can also donate online via Venmo:</p>
+        <p>Open Venmo or scan the code.</p>
         <a class="button button-venmo" href="https://account.venmo.com/u/bighornbaseballclub">Donate with Venmo</a>
-        <div class="venmo-details">
-          <a href="https://account.venmo.com/u/bighornbaseballclub">@BigHornbaseballclub</a>
+        <figure class="venmo-details">
           <img class="venmo-qr" src="/images/BigHornBaseballClubVenmo.png" alt="Venmo QR code for Big Horn Baseball Club" loading="lazy" />
-        </div>
+          <figcaption><a href="https://account.venmo.com/u/bighornbaseballclub">@BigHornbaseballclub</a></figcaption>
+        </figure>
       </section>
       <section class="payment-option" aria-labelledby="gift-card">
         <h3 id="gift-card">Card or PayPal</h3>
@@ -50,8 +42,8 @@ import { pages } from '../lib/content';
 <style>
   .giving-methods h3 { color: var(--ink); margin: 0 0 .55rem; }
   .giving-methods p { margin: 0 0 .65rem; }
-  .check-details, .online-giving { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-  .check-details p { margin-bottom: .2rem; }
+  .online-giving { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .check p { margin-bottom: .25rem; }
   address { font-style: normal; }
   .online-giving { margin-top: 1.4rem; }
   .payment-option {
@@ -72,14 +64,14 @@ import { pages } from '../lib/content';
   .payment-option .button-gold { color: var(--deep); }
   .payment-option .button-venmo { background: white; border-color: var(--maroon); color: var(--maroon); }
   .payment-option .button-venmo:hover { background: #fff2f2; }
-  .venmo-details { width: 100%; display: flex; align-items: flex-start; flex-wrap: wrap; gap: .55rem 1rem; }
-  .venmo-details a { padding-top: .25rem; font-size: .875rem; }
+  .venmo-details { margin: 0; display: grid; justify-items: center; gap: .2rem; max-width: 100%; text-align: center; }
+  .venmo-details figcaption { font-size: .875rem; }
   .venmo-qr { width: 118px; max-width: 100%; height: auto; display: block; }
   .payment-marks { align-self: start; display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
   .card-mark { color: var(--ink); background: white; border: 1px solid var(--line); border-radius: 4px; padding: .35rem .5rem; display: inline-flex; }
   .paypal-mark { width: 76px; height: auto; display: block; }
   @media (max-width: 760px) {
-    .check-details, .online-giving { grid-template-columns: minmax(0, 1fr); }
+    .online-giving { grid-template-columns: minmax(0, 1fr); }
     .payment-option { grid-row: auto; grid-template-rows: auto; }
   }
 </style>

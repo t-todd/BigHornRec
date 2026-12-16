@@ -8,6 +8,11 @@ import { load } from 'cheerio';
 const pages = ['index', 'corporate', 'individual', 'news'];
 const normalize = text => text.replaceAll('Auguest', 'August').replaceAll('**', '').replace(/\s+/g, '').normalize('NFC');
 const parse = async file => load(await readFile(file, 'utf8'));
+const individualCopy = new Map([
+  ['Please make checks payable to:', 'Make your check payable to the club and mail it to:'],
+  ['Please mail checks to:', 'Make your check payable to the club and mail it to:'],
+  ['You can also donate online via Venmo:', 'Open Venmo or scan the code.'],
+]);
 const updatedCopy = new Map([
   ['You can support Big Horn Baseball Club with a grant from your donor-advised fund, including funds held at the American Endowment Foundation (AEF) and other sponsoring organizations. Your support helps expand youth recreation, early childhood education, and year-round community space in Big Horn and Sheridan County.',
     'You can support Big Horn Baseball Club by recommending a grant from your donor-advised fund. Use the organization details below when submitting your recommendation through your fund provider.'],
@@ -28,7 +33,7 @@ for (const page of pages) {
     const text = normalize(current('body').text());
     old('p, li, h1, h2, h3').each((_, element) => {
       const legacyText = old(element).text().trim();
-      const original = updatedCopy.get(legacyText) ?? legacyText;
+      const original = (page === 'individual' ? individualCopy.get(legacyText) : undefined) ?? updatedCopy.get(legacyText) ?? legacyText;
       if (!original) return;
       const parts = page === 'news' && element.tagName === 'h2' ? original.split(' – ') : [original];
       for (const part of parts) assert.ok(text.includes(normalize(part)), `Missing content: ${part}`);
