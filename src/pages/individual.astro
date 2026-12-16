@@ -15,7 +15,7 @@ import { pages } from '../lib/content';
       <h3 id="gift-venmo">Venmo</h3>
       <p>Open Venmo or scan the code.</p>
       <div class="venmo-actions">
-        <a class="button button-venmo" href="https://account.venmo.com/u/bighornbaseballclub">Donate with Venmo</a>
+        <a class="button button-venmo" href="https://account.venmo.com/u/bighornbaseballclub">Open Venmo</a>
         <figure class="venmo-details">
           <a class="qr-link" href="/images/BigHornBaseballClubVenmo.png" aria-label="Open the full-size Venmo QR code">
             <img class="venmo-qr" src="/images/BigHornBaseballClubVenmo.png" alt="Venmo QR code for Big Horn Baseball Club" loading="lazy" />
@@ -66,12 +66,12 @@ import { pages } from '../lib/content';
   .payment-option .button-card { color: white; }
   .payment-option .button-venmo { background: white; border-color: var(--maroon); color: var(--maroon); }
   .payment-option .button-venmo:hover { background: #fff2f2; }
-  .venmo-actions { display: flex; align-items: flex-start; flex-wrap: wrap; gap: .55rem .65rem; max-width: 100%; }
+  .venmo-actions { width: 100%; display: flex; align-items: flex-start; flex-wrap: wrap; gap: .55rem .65rem; max-width: 100%; }
   .venmo-details { margin: 0; display: grid; justify-items: center; align-self: start; gap: .2rem; max-width: 100%; text-align: center; }
   .venmo-details figcaption { font-size: .75rem; overflow-wrap: anywhere; }
   .qr-link { display: block; }
   .venmo-qr { width: 98px; max-width: 100%; height: auto; display: block; }
-  .card-actions { display: grid; justify-items: start; gap: .55rem; min-width: 0; }
+  .card-actions { align-self: start; display: grid; justify-items: start; gap: .55rem; min-width: 0; }
   .payment-marks { align-self: start; display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
   .card-mark { color: var(--ink); background: white; border: 1px solid var(--line); border-radius: 4px; padding: .35rem .5rem; display: inline-flex; }
   .paypal-mark { width: 76px; height: auto; display: block; }
