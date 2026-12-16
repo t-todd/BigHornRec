@@ -5,15 +5,64 @@ import { pages } from '../lib/content';
 ---
 <Page page={pages.individual}>
   <div class="container"><MatchingGift heading="h2" /></div>
-  <div slot="donation-actions" class="card-giving">
-    <a class="button button-gold" href="https://www.paypal.com/donate/?hosted_button_id=A63YSBAVTBMXL">Donate by card or PayPal</a>
-    <p>Choose your gift amount, then select debit or credit card or PayPal on the PayPal page.</p>
+  <div slot="donation-options" class="giving-methods">
+    <section class="check" aria-labelledby="gift-check">
+      <h3 id="gift-check">Mail a check</h3>
+      <div class="check-details">
+        <div>
+          <p>Please make checks payable to:</p>
+          <p><strong>Big Horn Baseball Club</strong></p>
+        </div>
+        <div>
+          <p>Please mail checks to:</p>
+          <address><strong>Big Horn Baseball Club</strong><br />2 Cardiff Ct.<br />Sheridan, WY 82801</address>
+        </div>
+      </div>
+    </section>
+    <div class="online-giving">
+      <section aria-labelledby="gift-venmo">
+        <h3 id="gift-venmo">Venmo</h3>
+        <p>You can also donate online via Venmo:</p>
+        <a class="button button-venmo" href="https://account.venmo.com/u/bighornbaseballclub">Donate with Venmo</a>
+        <p class="venmo-handle"><a href="https://account.venmo.com/u/bighornbaseballclub">@BigHornbaseballclub</a></p>
+        <img class="venmo-qr" src="/images/BigHornBaseballClubVenmo.png" alt="Venmo QR code for Big Horn Baseball Club" loading="lazy" />
+      </section>
+      <section aria-labelledby="gift-card">
+        <h3 id="gift-card">Card or PayPal</h3>
+        <p>Give with a debit or credit card, or use your PayPal account.</p>
+        <a class="button button-gold" href="https://www.paypal.com/donate/?hosted_button_id=A63YSBAVTBMXL">Donate by card or PayPal</a>
+        <div class="payment-marks" aria-hidden="true">
+          <span class="card-mark">
+            <svg width="24" height="18" viewBox="0 0 24 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="1" y="1" width="22" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M2 6h20M5 12h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <img class="paypal-mark" src="/images/paypal-wordmark.png" alt="" />
+        </div>
+      </section>
+    </div>
   </div>
 </Page>
 
 <style>
-  .card-giving { margin-bottom: 1.75rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
-  .card-giving .button { color: var(--deep); }
-  .card-giving p { margin: .6rem 0 0; }
-  @media (max-width: 720px) { .card-giving .button { width: 100%; } }
+  .giving-methods h3 { margin: 0 0 .7rem; }
+  .giving-methods p { margin: 0 0 .65rem; }
+  .check-details, .online-giving { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 3rem; }
+  .check-details p { margin-bottom: .3rem; }
+  address { font-style: normal; }
+  .online-giving { margin-top: 1.6rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
+  .online-giving section { min-width: 0; }
+  .online-giving .button { margin-top: .25rem; }
+  .online-giving .button-gold { color: var(--deep); }
+  .online-giving .button-venmo { background: white; border-color: var(--maroon); color: var(--maroon); }
+  .online-giving .button-venmo:hover { background: #fff2f2; }
+  .online-giving .venmo-handle { margin: .65rem 0 .8rem; }
+  .venmo-qr { width: min(142px, 100%); display: block; height: auto; }
+  .payment-marks { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-top: .75rem; }
+  .card-mark { color: var(--ink); background: white; border: 1px solid var(--line); border-radius: 4px; padding: .35rem .5rem; display: inline-flex; }
+  .paypal-mark { width: 76px; height: auto; display: block; }
+  @media (max-width: 720px) {
+    .check-details, .online-giving { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>

@@ -28,11 +28,12 @@ const faqItems = (body: string) => body.split(/^### /m).filter(Boolean).map(part
       <div class:list={['container', 'section-layout', { split: !!section.image, 'image-left': section.imageSide === 'left' }]}>
         <div class="section-copy">
           {section.title && <h2>{section.title}</h2>}
-          {section.layout === 'donation' && <slot name="donation-actions" />}
+          {section.layout === 'donation' && Astro.slots.has('donation-options') ? <slot name="donation-options" /> : <>
           {['donation', 'contact'].includes(section.layout || '') && <MobileGivingActions venmo={section.body.includes('https://account.venmo.com/u/bighornbaseballclub')} />}
           {section.layout === 'faq' ? <div class="faq-list">{faqItems(section.body).map(item => <details><summary><h3>{item.title}</h3><span aria-hidden="true" class="faq-icon"></span></summary><div class="prose" set:html={renderContent(item.body)} /></details>)}</div>
           : section.layout === 'contact' ? <div class="contact-columns">{section.body.split('### Contact Us').map((body, index) => <div class="prose" set:html={renderContent(index ? '### Contact Us' + body : body)} />)}</div>
           : <div class="prose" set:html={renderContent(section.body)} />}
+          </>}
           {section.buttonLabel && section.buttonUrl && <p class="section-action"><a class="button" href={section.buttonUrl}>{section.buttonLabel}</a></p>}
         </div>
         {section.image && <img class="section-image" src={section.image} alt={section.imageAlt} loading="lazy" />}
