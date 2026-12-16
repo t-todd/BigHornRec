@@ -26,13 +26,14 @@ const faqItems = (body: string) => body.split(/^### /m).filter(Boolean).map(part
   {page.sections.map(section => (
     <section id={section.anchor || undefined} class:list={['content-section', section.appearance, `layout-${section.layout || 'standard'}`, { 'button-section': !section.title && !section.body.trim() && section.buttonLabel, 'statement-section': section.title && !section.body && !section.image }]}>
       <div class:list={['container', 'section-layout', { split: !!section.image, 'image-left': section.imageSide === 'left' }]}>
-        <div class="section-copy">
+        <div class:list={['section-copy', { 'custom-donation-options': section.layout === 'donation' && Astro.slots.has('donation-options') }]}>
           {section.title && <h2>{section.title}</h2>}
-          {section.layout === 'donation' && <slot name="donation-actions" />}
+          {section.layout === 'donation' && Astro.slots.has('donation-options') ? <slot name="donation-options" /> : <>
           {['donation', 'contact'].includes(section.layout || '') && <MobileGivingActions venmo={section.body.includes('https://account.venmo.com/u/bighornbaseballclub')} />}
           {section.layout === 'faq' ? <div class="faq-list">{faqItems(section.body).map(item => <details><summary><h3>{item.title}</h3><span aria-hidden="true" class="faq-icon"></span></summary><div class="prose" set:html={renderContent(item.body)} /></details>)}</div>
           : section.layout === 'contact' ? <div class="contact-columns">{section.body.split('### Contact Us').map((body, index) => <div class="prose" set:html={renderContent(index ? '### Contact Us' + body : body)} />)}</div>
           : <div class="prose" set:html={renderContent(section.body)} />}
+          </>}
           {section.buttonLabel && section.buttonUrl && <p class="section-action"><a class="button" href={section.buttonUrl}>{section.buttonLabel}</a></p>}
         </div>
         {section.image && <img class="section-image" src={section.image} alt={section.imageAlt} loading="lazy" />}
@@ -41,3 +42,11 @@ const faqItems = (body: string) => body.split(/^### /m).filter(Boolean).map(part
   ))}
   </div>
 </SiteLayout>
+
+<style>
+  .layout-donation .section-copy.custom-donation-options {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+</style>
