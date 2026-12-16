@@ -50,6 +50,9 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+      # Pages can see an empty artifact list immediately after a successful upload.
+      - name: Allow time for GitHub to index the Pages artifact
+        run: sleep 10
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
