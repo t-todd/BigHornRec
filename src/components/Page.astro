@@ -26,7 +26,7 @@ const faqItems = (body: string) => body.split(/^### /m).filter(Boolean).map(part
   {page.sections.map(section => (
     <section id={section.anchor || undefined} class:list={['content-section', section.appearance, `layout-${section.layout || 'standard'}`, { 'button-section': !section.title && !section.body.trim() && section.buttonLabel, 'statement-section': section.title && !section.body && !section.image }]}>
       <div class:list={['container', 'section-layout', { split: !!section.image, 'image-left': section.imageSide === 'left' }]}>
-        <div class="section-copy">
+        <div class:list={['section-copy', { 'custom-donation-options': section.layout === 'donation' && Astro.slots.has('donation-options') }]}>
           {section.title && <h2>{section.title}</h2>}
           {section.layout === 'donation' && Astro.slots.has('donation-options') ? <slot name="donation-options" /> : <>
           {['donation', 'contact'].includes(section.layout || '') && <MobileGivingActions venmo={section.body.includes('https://account.venmo.com/u/bighornbaseballclub')} />}
@@ -42,3 +42,11 @@ const faqItems = (body: string) => body.split(/^### /m).filter(Boolean).map(part
   ))}
   </div>
 </SiteLayout>
+
+<style>
+  .layout-donation .section-copy.custom-donation-options {
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+</style>

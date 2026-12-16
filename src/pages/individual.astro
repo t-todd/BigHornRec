@@ -5,73 +5,69 @@ import { pages } from '../lib/content';
 ---
 <Page page={pages.individual}>
   <div class="container"><MatchingGift heading="h2" /></div>
-  <div slot="donation-options" class="giving-methods">
-    <section class="check" aria-labelledby="gift-check">
+  <div slot="donation-options" class="giving-methods" id="giving-methods">
+    <section class="payment-option check" aria-labelledby="gift-check">
       <h3 id="gift-check">Mail a check</h3>
       <p>Make your check payable to the club and mail it to:</p>
       <address><strong>Big Horn Baseball Club</strong><br />2 Cardiff Ct.<br />Sheridan, WY 82801</address>
     </section>
-    <div class="online-giving">
-      <section class="payment-option" aria-labelledby="gift-venmo">
-        <h3 id="gift-venmo">Venmo</h3>
-        <p>Open Venmo or scan the code.</p>
-        <a class="button button-venmo" href="https://account.venmo.com/u/bighornbaseballclub">Donate with Venmo</a>
-        <figure class="venmo-details">
-          <img class="venmo-qr" src="/images/BigHornBaseballClubVenmo.png" alt="Venmo QR code for Big Horn Baseball Club" loading="lazy" />
-          <figcaption><a href="https://account.venmo.com/u/bighornbaseballclub">@BigHornbaseballclub</a></figcaption>
-        </figure>
-      </section>
-      <section class="payment-option" aria-labelledby="gift-card">
-        <h3 id="gift-card">Card or PayPal</h3>
-        <p>Give with a debit or credit card, or use your PayPal account.</p>
-        <a class="button button-gold" href="https://www.paypal.com/donate/?hosted_button_id=A63YSBAVTBMXL">Donate by card or PayPal</a>
-        <div class="payment-marks" aria-hidden="true">
-          <span class="card-mark">
-            <svg width="24" height="18" viewBox="0 0 24 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="1" y="1" width="22" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/>
-              <path d="M2 6h20M5 12h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-            </svg>
-          </span>
-          <img class="paypal-mark" src="/images/paypal-wordmark.png" alt="" />
-        </div>
-      </section>
-    </div>
+    <section class="payment-option" aria-labelledby="gift-venmo">
+      <h3 id="gift-venmo">Venmo</h3>
+      <p>Open Venmo or scan the code.</p>
+      <a class="button button-venmo" href="https://account.venmo.com/u/bighornbaseballclub">Donate with Venmo</a>
+      <figure class="venmo-details">
+        <img class="venmo-qr" src="/images/BigHornBaseballClubVenmo.png" alt="Venmo QR code for Big Horn Baseball Club" loading="lazy" />
+        <figcaption><a href="https://account.venmo.com/u/bighornbaseballclub">@BigHornbaseballclub</a></figcaption>
+      </figure>
+    </section>
+    <section class="payment-option card-option" aria-labelledby="gift-card">
+      <h3 id="gift-card">Card or PayPal</h3>
+      <p>Give with a debit or credit card, or use your PayPal account.</p>
+      <a class="button button-card" href="https://www.paypal.com/donate/?hosted_button_id=A63YSBAVTBMXL">Donate by card or PayPal</a>
+      <div class="payment-marks" aria-hidden="true">
+        <span class="card-mark">
+          <svg width="24" height="18" viewBox="0 0 24 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="22" height="16" rx="3" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M2 6h20M5 12h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <img class="paypal-mark" src="/images/paypal-wordmark.png" alt="" />
+      </div>
+    </section>
   </div>
 </Page>
 
 <style>
-  .giving-methods h3 { color: var(--ink); margin: 0 0 .55rem; }
-  .giving-methods p { margin: 0 0 .65rem; }
-  .online-giving { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-  .check p { margin-bottom: .25rem; }
-  address { font-style: normal; }
-  .online-giving { margin-top: 1.4rem; }
+  .giving-methods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+  .giving-methods h3 { color: var(--ink); margin: 0; }
+  .giving-methods p { margin: 0; }
   .payment-option {
     display: grid;
     align-content: start;
     justify-items: start;
     grid-row: span 4;
     grid-template-rows: subgrid;
-    row-gap: .65rem;
+    row-gap: .7rem;
     min-width: 0;
-    padding: clamp(1rem, 2.2vw, 1.5rem);
-    background: #fff;
+    padding: clamp(1rem, 2.5vw, 1.8rem);
+    background: white;
     border: 1px solid var(--line);
-    border-radius: .4rem;
+    border-top: 3px solid var(--maroon);
   }
-  .payment-option h3, .payment-option p { margin: 0; }
+  .card-option { background: var(--muted); }
+  address { color: var(--ink); font-style: normal; line-height: 1.65; }
   .payment-option .button { padding: .8rem 1rem; text-align: center; }
-  .payment-option .button-gold { color: var(--deep); }
+  .payment-option .button-card { color: white; }
   .payment-option .button-venmo { background: white; border-color: var(--maroon); color: var(--maroon); }
   .payment-option .button-venmo:hover { background: #fff2f2; }
-  .venmo-details { margin: 0; display: grid; justify-items: center; gap: .2rem; max-width: 100%; text-align: center; }
+  .venmo-details { margin: 0; display: grid; justify-items: center; align-self: start; gap: .2rem; max-width: 100%; text-align: center; }
   .venmo-details figcaption { font-size: .875rem; }
-  .venmo-qr { width: 118px; max-width: 100%; height: auto; display: block; }
+  .venmo-qr { width: 125px; max-width: 100%; height: auto; display: block; }
   .payment-marks { align-self: start; display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
   .card-mark { color: var(--ink); background: white; border: 1px solid var(--line); border-radius: 4px; padding: .35rem .5rem; display: inline-flex; }
   .paypal-mark { width: 76px; height: auto; display: block; }
-  @media (max-width: 760px) {
-    .online-giving { grid-template-columns: minmax(0, 1fr); }
+  @media (max-width: 840px) {
+    .giving-methods { grid-template-columns: minmax(0, 1fr); }
     .payment-option { grid-row: auto; grid-template-rows: auto; }
   }
 </style>

@@ -14,5 +14,8 @@ test('individual giving offers verified card checkout alongside Venmo and checks
   assert.equal(panel.find('.check address strong').text(), 'Big Horn Baseball Club');
   assert.equal(panel.find('.check').text().match(/Big Horn Baseball Club/g)?.length, 1);
   assert.equal(panel.find('figure img.venmo-qr + figcaption a').text(), '@BigHornbaseballclub');
+  assert.deepEqual(panel.find('.payment-option h3').map((_, heading) => $(heading).text()).get(), ['Mail a check', 'Venmo', 'Card or PayPal']);
+  assert.equal(panel.find('.card-option .paypal-mark').attr('src'), '/images/paypal-wordmark.png');
+  assert.equal(panel.find('.card-option .card-mark svg').length, 1);
   assert.equal($('#giving-opportunities').length, 1);
 });
