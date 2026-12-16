@@ -25,6 +25,9 @@ const venmo = 'https://account.venmo.com/u/bighornbaseballclub';
   </header>
 
   <section id="give" class="container giving" aria-labelledby="give-title">
+    <aside class="campaign-match" aria-label="Matching opportunity">
+      <p><strong>Help unlock a $150,000 match.</strong> When the community gives $150,000, it unlocks another $150,000 for the Rec Center.</p>
+    </aside>
     <h2 id="give-title">Make a gift</h2>
     <p class="giving-intro">If you’re able, please consider a gift of $100. Any amount helps. Gifts are made to Big Horn Baseball Club for the Recreation &amp; Early Learning Center.</p>
     <div class="giving-options">
@@ -73,6 +76,9 @@ const venmo = 'https://account.venmo.com/u/bighornbaseballclub';
   figure img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center; }
   figcaption { margin-top: .6rem; font-size: .875rem; color: #cfdee3; }
   .giving { padding-block: clamp(2.5rem, 6vw, 5rem); }
+  .campaign-match { background: #fbf2e2; border-left: 3px solid #be8b49; color: var(--ink); padding: .85rem 1.15rem; margin-bottom: 1.5rem; }
+  .campaign-match p { margin: 0; line-height: 1.55; }
+  .campaign-match strong { margin-right: .25rem; }
   .giving h2, .story-grid h2 { margin-bottom: .75rem; }
   .giving-intro { max-width: 65ch; }
   .giving-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.8rem 0 1.25rem; }
