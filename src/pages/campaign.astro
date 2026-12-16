@@ -1,0 +1,97 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const paypal = 'https://www.paypal.com/donate/?hosted_button_id=A63YSBAVTBMXL';
+const venmo = 'https://account.venmo.com/u/bighornbaseballclub';
+---
+
+<SiteLayout
+  title="Help Build the Big Horn Rec & Early Learning Center"
+  description="Help build a year-round home for indoor recreation and early learning in Big Horn, Wyoming. Give by card, PayPal, Venmo, or check."
+>
+  <header class="campaign-hero">
+    <div class="container campaign-grid">
+      <div class="campaign-copy">
+        <p class="campaign-label">A community campaign · Big Horn, Wyoming</p>
+        <h1>Help build a place for Big Horn to play and learn year-round.</h1>
+        <p>We’ve broken ground on the Big Horn Community Recreation &amp; Early Learning Center. Your gift helps build indoor courts, a walking track, and classrooms for our youngest learners.</p>
+        <a class="button button-gold" href="#give">See ways to give</a>
+      </div>
+      <figure>
+        <img src="/images/BIGHORN RENDER 7.jpg" alt="Architectural rendering of the proposed center" fetchpriority="high" />
+        <figcaption>Architectural rendering of the proposed facility</figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <section id="give" class="container giving" aria-labelledby="give-title">
+    <h2 id="give-title">Make a gift</h2>
+    <p class="giving-intro">If you’re able, please consider a gift of $100. Any amount helps. Gifts are made to Big Horn Baseball Club for the Recreation &amp; Early Learning Center.</p>
+    <div class="giving-options">
+      <div class="giving-option">
+        <h3>Card or PayPal</h3>
+        <p>Choose your gift amount, then select debit or credit card or PayPal on the secure PayPal page.</p>
+        <a class="button" href={paypal}>Give by card or PayPal</a>
+      </div>
+      <div class="giving-option">
+        <h3>Venmo</h3>
+        <p>Give to <strong>@BigHornbaseballclub</strong>. Add “Rec Center” to your payment note.</p>
+        <a class="button secondary" href={venmo}>Give with Venmo</a>
+      </div>
+      <div class="giving-option">
+        <h3>Mail a check</h3>
+        <p>Make it payable to <strong>Big Horn Baseball Club</strong> and write “Rec Center” on the memo line.</p>
+        <address>Big Horn Baseball Club<br />2 Cardiff Ct.<br />Sheridan, WY 82801</address>
+      </div>
+    </div>
+    <p class="giving-note">For family membership benefits and how to opt out, see <a href="/individual.html#giving-opportunities">giving opportunities</a>. Questions about a gift? <a href="mailto:bighornbaseballclub@gmail.com">Email Big Horn Baseball Club</a>.</p>
+  </section>
+
+  <section class="campaign-story" aria-labelledby="story-title">
+    <div class="container story-grid">
+      <div>
+        <p class="campaign-label">From plans to construction</p>
+        <h2 id="story-title">Work is underway</h2>
+      </div>
+      <div>
+        <p>Building permits are in place, utility conduits have been installed, and excavation has begun. The goal is simple: space for kids to practice through the winter, for neighbors to walk indoors, and for preschoolers to learn close to home.</p>
+        <p><a href="/news.html">Read project updates</a></p>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .campaign-hero { background: var(--navy); color: #e6edf0; }
+  .campaign-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding-block: clamp(2rem, 6vw, 5.5rem); }
+  .campaign-copy { min-width: 0; }
+  .campaign-label { color: var(--maroon); font-size: .875rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .9rem; }
+  .campaign-hero .campaign-label { color: var(--gold); }
+  h1 { font-size: clamp(2.65rem, 5.1vw, 5.1rem); color: white; max-width: 17ch; }
+  .campaign-copy > p:not(.campaign-label) { margin: 1.25rem 0 1.5rem; max-width: 47ch; }
+  figure { margin: 0; min-width: 0; }
+  figure img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center; }
+  figcaption { margin-top: .6rem; font-size: .875rem; color: #cfdee3; }
+  .giving { padding-block: clamp(2.5rem, 6vw, 5rem); }
+  .giving h2, .story-grid h2 { margin-bottom: .75rem; }
+  .giving-intro { max-width: 65ch; }
+  .giving-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.8rem 0 1.25rem; }
+  .giving-option { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: clamp(1.15rem, 2.5vw, 2rem); border: 1px solid var(--line); border-top: 4px solid var(--maroon); }
+  .giving-option:first-child { background: var(--muted); }
+  .giving-option h3 { margin: 0 0 .65rem; }
+  .giving-option strong { overflow-wrap: anywhere; }
+  .giving-option .button, .giving-option address { margin-top: auto; }
+  .secondary { background: white; color: var(--maroon); border-color: var(--maroon); }
+  .secondary:hover { background: #fff2f2; }
+  address { font-style: normal; font-weight: 700; color: var(--ink); }
+  .giving-note { max-width: 75ch; margin: 0; }
+  .campaign-story { background: var(--muted); }
+  .story-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-items: start; gap: 2rem; padding-block: clamp(2rem, 5vw, 4rem); }
+  .story-grid p:last-child { margin-bottom: 0; }
+  @media (max-width: 820px) {
+    .campaign-grid, .giving-options, .story-grid { grid-template-columns: minmax(0, 1fr); }
+    .campaign-grid { gap: 1.6rem; }
+    figure img { aspect-ratio: 16 / 9; }
+    .story-grid { gap: .6rem; }
+  }
+</style>
