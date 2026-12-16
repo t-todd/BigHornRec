@@ -18,3 +18,12 @@ test('campaign route has the three verified giving options and working internal 
   }
   assert.ok((await stat('dist' + $('main figure img').attr('src'))).isFile());
 });
+
+test('campaign gift section explains the matching threshold without an old total', async () => {
+  const $ = load(await readFile('dist/campaign.html', 'utf8'));
+  const match = $('#give aside[aria-label="Matching opportunity"]');
+  assert.equal(match.length, 1);
+  assert.equal(match.next().attr('id'), 'give-title');
+  assert.match(match.text(), /community gives \$150,000, it unlocks another \$150,000/);
+  assert.doesNotMatch(match.text(), /committed total|foundation/i);
+});
