@@ -5,4 +5,15 @@ import { pages } from '../lib/content';
 ---
 <Page page={pages.individual}>
   <div class="container"><MatchingGift heading="h2" /></div>
+  <div slot="donation-actions" class="card-giving">
+    <a class="button button-gold" href="https://www.paypal.com/donate/?hosted_button_id=A63YSBAVTBMXL">Donate by card or PayPal</a>
+    <p>Choose your gift amount, then select debit or credit card or PayPal on the PayPal page.</p>
+  </div>
 </Page>
+
+<style>
+  .card-giving { margin-bottom: 1.75rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
+  .card-giving .button { color: var(--deep); }
+  .card-giving p { margin: .6rem 0 0; }
+  @media (max-width: 720px) { .card-giving .button { width: 100%; } }
+</style>
